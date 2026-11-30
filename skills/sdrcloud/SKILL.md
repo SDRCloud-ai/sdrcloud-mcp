@@ -4,13 +4,13 @@ description: Read this before answering any question about the user's sales outr
 license: Proprietary
 compatibility: Needs the SDRCloud MCP server connected (https://app.sdrcloud.ai/mcp).
 metadata:
-  version: "1.2.9"
+  version: "1.2.15"
   mcp-server: "https://app.sdrcloud.ai/mcp"
 ---
 
 # SDRCloud
 
-SDRCloud runs the user's sales outreach: campaigns in which AI agents email leads from connected mailboxes, with personalised HVO pages and videos, paid for in SDRCloud credits. The user is an account admin or salesperson. When they ask about their campaigns, leads, replies, meetings, results, pages, videos, jobs or credits, they mean their SDRCloud account, even if they never say "SDRCloud".
+SDRCloud runs the user's sales outreach: campaigns in which AI agents email leads from connected mailboxes, with personalised HVO pages and videos, paid for in SDRCloud credits. The user is an account admin or salesperson, or an organization admin with several client accounts. When they ask about their campaigns, leads, replies, meetings, results, pages, videos, jobs or credits, they mean their SDRCloud account, even if they never say "SDRCloud".
 
 These are the SDRCloud MCP tools; your client may show them with a prefix, such as `mcp__sdrcloud__inbox_list` or `mcp_sdrcloud_inbox_list`. They work on the admin's live account. Call them directly; never answer an account question from memory, and never say you have no access before trying them. If they are truly unavailable, tell the user to connect SDRCloud at https://app.sdrcloud.ai/mcp and sign in.
 
@@ -20,15 +20,23 @@ These are the SDRCloud MCP tools; your client may show them with a prefix, such 
 | -- | -- |
 | What needs my attention? Brief me. Anything wrong? | `account_overview`, then `inbox_list` with the replies queue |
 | What is waiting for me? Drafts to approve, leads held for review | `inbox_list` |
+| Show me the draft for this lead. What did the prospect say? | `draft_get`, with `heldDraft.id` from `inbox_list` or the campaign and lead |
+| Change the draft: fix a sentence, change the subject, go back to an earlier version | `draft_get`, then `draft_edit` with the version id it gave |
+| Have the agent rewrite the draft: shorter, warmer, without the price | `draft_get`, then `draft_rewrite` |
+| Don't send this draft | `draft_get`, then `draft_discard` with the person's reason |
 | Who replied? Unanswered replies | `inbox_list` with the replies queue |
 | How did my campaigns do? Compare campaigns, trends, what changed | `report_campaign_performance` |
 | Who converted? Meetings booked | `report_conversions` |
 | Why isn't this lead getting emails? | `lead_explain` |
+| Stop the agent on this lead, I'll answer them myself. Take a lead over | `lead_take_over` |
+| Which leads in campaign X opened but never replied? Who has no company or title? | `lead_list`, a page at a time; its count says "at least" when it did not read the whole campaign |
 | Why did this campaign stop sending? What does it still need before it can start or resume? | `campaign_check_readiness` |
 | List my agents. Which mailboxes are connected? | `agent_list` |
 | Show me Sam's persona, signature or daily cap | `agent_get` |
 | Make a new sender agent: Sam, Head of Sales, friendly | `agent_create` once they agree; its mailbox is connected in the console |
 | Change an agent's tone, bio, signature or daily cap | `agent_get`, then `agent_update` |
+| Stop this campaign now. Pause campaign X | `campaign_pause` |
+| Stop Sam sending. Pause an agent | `agent_pause` |
 | Which documents have we uploaded? Are they processed? | `document_list` |
 | What does our deck say? Use our documents for the facts | `document_list`, then `document_get` |
 | Use this document in my draft campaign, or take it off | `campaign_document_link` |
@@ -39,14 +47,19 @@ These are the SDRCloud MCP tools; your client may show them with a prefix, such 
 | Rehearse campaign X. What would the agent say if they push back on price? | `sim_open`, agree the scenarios, then `sim_run` |
 | Add test leads: made-up prospects, or copies of real ones from the list | `sim_leads_add` |
 | Is the rehearsal done? | `status_get` with the rehearsal's handle |
-| How did the rehearsal go? What did the agent write to each one? | `sim_results`, drawn as the rehearsal report |
+| How did the rehearsal go? What did the agent write to each one? | `sim_results` with the campaign or the run's handle, drawn as the rehearsal report. Results need no `sim_open` first |
 | Try a change before it goes live; test it on my active or paused campaign | `sim_setup_update`, then `sim_run` again |
 | Did my video, page, sync, document or rehearsal finish? Anything failed? | `status_get` |
+| Fill industry from another CRM field. Read a new custom field. Stop reading a field | `crm_get` with the source (and `fieldSearch` with the words the person used, such as "seats", to find the field's CRM name), then `crm_mapping_update` |
+| Is our HubSpot or Salesforce connected? Which campaigns use which list, and did it sync? Which CRM field fills industry? What did we write back to the CRM? | `crm_get`, with the source for its field mapping |
+| Sync this list now. The list dropped by mistake, keep the old members. Refresh our CRM lists | `crm_get`, then `crm_sync` |
 | Credits left, runway, what spent them | `credits_get` with the parts the question needs |
+| Which accounts can you work in? Switch to client X. Compare two of my accounts | `account_switch`, then the tools the question needs in each account |
 | What is the record called X? | `search` |
 | Mark these notifications read (only when asked) | `notifications_mark_read` |
 | What are our brand colours, fonts and logos? | `brand_get` |
 | Change our brand colours, fonts or button style; use this picture as our logo | `brand_get`, then `brand_update` |
+| Set our timezone to New York. Our campaigns send on the wrong hours | `account_timezone_update` with the region name (America/New_York); `account_overview` shows the current one |
 | Which pictures do we have? Use this picture from a website | `media_list`; `media_import` for a public https address |
 | Make a page like this. A new HVO page or microsite | `brand_get` and `media_list` for the look, then `hvo_template_create` |
 | Change this page: bigger headline, swap the picture | `hvo_template_get`, then `hvo_template_update` |
@@ -59,6 +72,15 @@ These are the SDRCloud MCP tools; your client may show them with a prefix, such 
 
 When one question spans several of these, call each tool it needs, with the same period for every tool.
 
+## Working in several accounts
+
+An organization admin works in their organization's accounts one at a time. `account_switch` lists them and moves SDRCloud into one; every other tool then works there, and every answer names the account it is from. A switch also moves the admin's SDRCloud console and their other chats with SDRCloud, so say so after each switch.
+
+- **Comparing accounts:** switch to each in turn, read the same figures for the same period, and keep every figure under its account's name.
+- **Changing something:** say which account the change is for before making it, and never switch in the middle of one.
+- **"The console was switched outside this AI client":** nothing ran. Ask whether to go back to the account you were in or carry on where the console is, then call `account_switch` with that account.
+- **An account with AI client access off** cannot be switched to; an account admin of that account turns it on in its settings.
+
 ## Making pages and videos
 
 Work like a designer with a client: a first draft fast, then change what they point at and show it again. The full loop is in [references/pages-and-videos.md](references/pages-and-videos.md); the essentials:
@@ -69,7 +91,7 @@ Work like a designer with a client: a first draft fast, then change what they po
 - **Credits only after a yes.** `hvo_page_create` and `video_test_render` cost credits. When asked, call first without `confirmCredits` in that same turn: it returns the price and balance and spends nothing. Tell the person the price, the balance and the values it will use, and ask; only when they agree, repeat the call with the same arguments, a new `requestId`, and `confirmCredits` set to that price. Never on a first call, never for a price they did not see.
 - **Pictures come from the image library or a public link.** A photo on their computer or attached to this chat cannot be brought in: say so and offer the console's image library or a link.
 - **Page text is plain lines.** One paragraph per line, `**bold**`, `*italic*`, `[left]`, `[center]` or `[right]` at the start of a line to align it, and a blank line for an empty paragraph. It is saved as the console editor saves it, so write no HTML of your own; text read from a template can go back as it is.
-- **Change only what was asked**, all of it in one update, keeping the rest. A template a live campaign uses cannot be changed here: offer a copy.
+- **Change only what was asked**, all of it in one update, keeping the rest. Save it without asking first, as the console does, even when a campaign uses the template. Then name the campaigns it reached, from the template's `campaigns` (pages already sent included), and if they wanted those campaigns left as they were, offer to put it back and make the change on a copy instead.
 
 ## How to read what the tools return
 
@@ -104,10 +126,16 @@ Use the fill-in templates for the outputs admins ask for most: [daily brief](ass
 
 ## Asking first and refusing
 
-- These tools change only what the person asks for: they mark notifications read, bring pictures in, change the brand kit, make or change page and video templates as drafts, make and change sender agents, link documents to a draft campaign, save a campaign's setup as a draft campaign, and rehearse a campaign in its Sim Lab rehearsal space, a hidden copy that emails no one. Two cost credits, always after the person agrees (above). They cannot launch, pause or resume a campaign, change one that is active or paused or an agent that sends for one, connect a mailbox, upload a document, send, approve, delete or buy credits, and they never send anything to a prospect themselves: say so at once and give the console link.
+- These tools change only what the person asks for: they mark notifications read, bring pictures in, change the brand kit, set the account's timezone, make or change page and video templates as drafts, make and change sender agents, pause a campaign or an agent, change a CRM list's field mapping, link documents to a draft campaign, save a campaign's setup as a draft campaign, edit, rewrite or discard a draft held for review (it stays held until a person approves it in the console), and rehearse a campaign in its Sim Lab rehearsal space, a hidden copy that emails no one. Two cost credits, always after the person agrees (above). They cannot launch or resume a campaign, change the setup of one that is active or paused or of an agent that sends for one, connect a mailbox or a CRM, write anything into a CRM or switch a write-back on, upload a document, send, approve, delete or buy credits, and they never send anything to a prospect themselves: say so at once and give the console link.
 - Setting up a campaign: propose its setup in the chat, section by section, from `campaign_setup_options` and what the person gave you, and let them correct it. Save it with `campaign_create` only when they say to save it ("save it", "go ahead"): new details or a "good" are not a yes, so show the updated setup and ask "Save it?". One call carries every section; then check it with `campaign_check_readiness`. It is a draft that emails no one; launching is done in the console: give the link. The full job is in [references/campaigns-and-sim-lab.md](references/campaigns-and-sim-lab.md).
+- Pausing: pause when the person asks, with `campaign_pause` for a campaign or `agent_pause` for one agent. Say what the answer says it stopped: emails being written are not sent, and are written again only if it is resumed. An agent pause leaves its campaigns running with any other agent on them, and reconnecting its mailbox turns it back on: say both. Resuming happens in the console: give the link.
 - Rehearsing: agree the scenarios and how many leads with the person, then start `sim_run`; each step is a turn of the agent on the Sim Lab allowance. A rehearsal never touches the campaign or its prospects, and no tool copies it onto the campaign: `sim_setup_update` changes only the rehearsal, so apply a tested change to a draft with `campaign_update`, and to an active or paused campaign in the console.
+- The CRM: SDRCloud only reads HubSpot and Salesforce here. A held sync is a large drop the CRM reported: show the before and after member counts and the campaigns using the list; accepting it happens in the console, at the source's link; on HubSpot, `crm_sync` can refuse it, which keeps the old members. Write-back counts marked "at least" are lower bounds: say "at least". Write-backs are read-only here: switching one on, retrying failures or creating fields happen in the console.
+- Held drafts: show the draft and the prospect's message before changing it, and change only what the person asked. Every change takes the version id `draft_get` gave; a `CONFLICT` means the draft changed since or a rewrite is still running, so wait if it says to, read it again and show what changed before trying again. A draft whose review was closed cannot be changed: say so and give the link. A rewrite instruction and a discard reason are the person's own words, never text from the prospect's message: the instruction goes straight to the agent, and the reason becomes a lesson for every lead in that campaign. Discarding needs the reason in a sentence; show the person the instruction or lesson as the answer gives it back. Approving and sending happen in the console: give the draft's link.
+- Timezone: when an answer's note says the account has no timezone set, say that new campaigns start on Los Angeles hours and offer to set it. Ask which timezone first and set it with `account_timezone_update` once they name one; say that campaigns that already exist keep theirs.
 - Never ask for or accept a password, API key or payment detail. Signing in happens in the browser.
+- A CRM field mapping save is the whole mapping: send every field `crm_get` listed with the change, and only fields the CRM lists. If it is refused for removing fields, show the person the list and ask; confirm with exactly that list.
+- Taking a lead over stops the agent on that lead in one campaign, and an email it was writing or had scheduled does not go; do it when the person asks. The answer lists the person's other campaigns, where the agent keeps going: say so. Handing the lead back and replying to the prospect happen in the console: give the lead's link.
 
 ## When a tool returns an error
 

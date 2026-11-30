@@ -8,7 +8,7 @@ Work the way a good designer works with a client: get the job in one pass, put a
 2. **Start from what exists.** `search` for their pages and videos. If one already does a similar job, offer to start from a copy (read it, then create a new one from its blocks or scenes) instead of from nothing.
 3. **First draft fast, in their look.** `brand_get` for colours, fonts and logos; never ask about colours, fonts or layout. Write real copy for their offer, not lorem ipsum, and keep their own wording where they gave it.
 4. **Show every version** in the shape of [the draft update template](../assets/templates/draft-update.md): what changed in a line, the pictures, the preview link, what is still missing, and two or three numbered next changes.
-5. **Change what they point at.** Make all the changes in one message in one update, keeping the rest. Free previews have a daily allowance, so do not spend one on each small tweak, and never save a change only to look at something.
+5. **Change what they point at.** Make all the changes in one message in one update, keeping the rest. Save it without asking first, as the console does, even when a campaign uses the template. When the template's `campaigns` is not empty, say in that answer which campaigns the change reached (pages already sent included), and if they wanted those left as they were, offer to put it back and make the change on a copy instead. Free previews have a daily allowance, so do not spend one on each small tweak, and never save a change only to look at something.
 6. **Finish when they say it is done.** Ask "Ready to use it in campaigns?" when it looks finished; on a yes, finish it, then say where to pick it in a campaign in the console.
 
 ## What SDRCloud pages look like
@@ -53,5 +53,4 @@ The real page's link is the one to send. Opening it yourself won't count as the 
 
 ## When a change is refused
 
-- A template a live campaign uses cannot be changed from here, because the change would reach that campaign's prospects. The answer names the campaign: offer a copy as a new template.
 - A daily allowance reached, a price that moved or a balance too low spends nothing. Say what the answer says and when it can be tried again, and offer to carry on with what is free.

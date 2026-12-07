@@ -4,7 +4,7 @@ The admin wants to know, in a minute, whether anything is broken, waiting on the
 
 ## Calls
 
-1. `account_overview`: the one-call summary. Its answer says which tool gives the detail behind each count.
+1. `account_overview`: the one-call summary, including the actions they prepared from an AI client that still wait for their approval. Its answer says which tool gives the detail behind each count.
 2. `inbox_list` with the replies queue: prospects' replies nobody has answered yet. The overview does not include them, and they are often what matters most.
 3. If the admin asks about failed or stuck work, `status_get` with no job named.
 4. For a Monday or weekly check-in, add `report_campaign_performance` for last week with the comparison, so the brief says how the week went.

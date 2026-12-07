@@ -21,3 +21,7 @@ SDRCloud credits pay for the agents' work. When they run out, campaigns stop sen
 - Making and changing page and video templates, and their previews, cost no credits. Previews have a daily allowance; the tool says when one is used up.
 - One real page for one person (`hvo_page_create`) and a test render (`video_test_render`) cost credits. The first call returns the price and the balance and spends nothing; give both, and repeat the call with `confirmCredits` only after the person agrees to that price.
 - If the balance is too low, say so with the price and the balance, and give the console link to buy; carry on with the free work.
+
+## Starts and retries
+
+- Starting a campaign (`campaign_start`) and retrying a lead whose video failed (`lead_retry`) spend credits once the admin approves them on the approval page. The prepared action's answer gives the price: say it before the link. The approval page shows the balance beside it and refuses approval if the balance does not cover it; `credits_get` gives the balance if the person asks.

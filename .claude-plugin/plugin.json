@@ -1,7 +1,7 @@
 {
   "name": "sdrcloud",
-  "version": "1.2.15",
-  "description": "Ask about your SDRCloud account: what is waiting, campaign results, conversions, why a lead or campaign stopped, job status and credits; make HVO pages and personalised videos; set up campaigns as drafts; and rehearse them in Sim Lab.",
+  "version": "1.3.0",
+  "description": "Ask about your SDRCloud account: what is waiting, campaign results, conversions, why a lead or campaign stopped, job status and credits; make HVO pages and personalised videos; set up campaigns as drafts and rehearse them in Sim Lab; and, once you approve them, send held drafts, retry leads and start campaigns.",
   "author": {
     "name": "SDRCloud",
     "url": "https://sdrcloud.ai"

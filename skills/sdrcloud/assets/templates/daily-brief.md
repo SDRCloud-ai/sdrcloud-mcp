@@ -10,7 +10,8 @@ Fill from `account_overview` and `inbox_list` (replies queue); add `status_get` 
 
 **Reply and review**
 - {n} replies waiting for an answer, oldest {age}. {link}
-- {n} drafts held for approval. {link}
+- {n} drafts held for review. {link}
+- {n} actions you prepared, waiting for your approval, first expiring {time}. {approval link each}
 
 **Since yesterday**
 - {new replies, conversions, failed jobs, as the tools report them}

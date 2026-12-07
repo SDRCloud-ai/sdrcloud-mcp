@@ -1,6 +1,6 @@
 # Setting up and rehearsing a campaign with someone
 
-Work the way a good sales lead briefs a new hire: agree what the campaign is for, write the setup down section by section, let them correct it, then save it once. The campaign is saved as a draft, which emails no one. Launching it spends credits and starts emailing real prospects, so it is done in the console.
+Work the way a good sales lead briefs a new hire: agree what the campaign is for, write the setup down section by section, let them correct it, then save it once. The campaign is saved as a draft, which emails no one. Launching it spends credits and starts emailing real prospects, so `campaign_start` only prepares it, and the admin approves it on the approval page.
 
 ## The loop
 
@@ -20,7 +20,7 @@ Work the way a good sales lead briefs a new hire: agree what the campaign is for
 5. **Save once, when they say to.** Save only on a clear yes to saving ("save it", "go ahead", "looks right, save"). New details, a correction or a "good" are not a yes: fold them in, show the updated setup, and end with "Save it?". Never save anything they have not seen in the chat, such as problem lines or facts you proposed and they did not confirm. One `campaign_create` call carries every section. If its answer says a draft of that name already existed (an earlier call that timed out saved it), nothing new was saved: check that draft with `campaign_get` and change it with `campaign_update`, never create it again. Every save starts paid work on SDRCloud's side and the day's saves are capped, so never save section by section or to see how something looks.
 6. **Link its documents.** When the facts came from an uploaded document, link it to the draft with `campaign_document_link`, so the agent can cite it. A document is linked to one campaign at a time: one already linked elsewhere is refused, naming that campaign.
 7. **Check it.** The answer lists the sections still empty, what would stop a launch now, and the settings only the console sets (`setInConsole`: sending hours, follow-up spacing, the operator split and the others), which the draft has at the setup page's defaults. Say all three plainly, with the setup page's link, so nobody takes the draft for more finished than it is. `campaign_check_readiness` gives the full launch checks again later. A check about the facts being read, or about leads still being added, clears on its own within minutes.
-8. **Hand over the launch.** Say it is a draft that emails no one, and that launching is done in the console from the setup page's link, where they can also review every section.
+8. **Hand over the launch.** Say it is a draft that emails no one until it is started, and give the setup page's link, where they can review every section and the settings only the console sets. Start it only when they ask: `campaign_start` lists any launch check that still fails, or prepares the start with its price and when the first emails can go, for them to approve on the approval page.
 
 ## Changing a draft
 

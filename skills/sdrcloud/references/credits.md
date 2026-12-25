@@ -5,7 +5,7 @@ SDRCloud credits pay for the agents' work. When they run out, campaigns stop sen
 ## Calls
 
 - "How many credits do I have?", "When will I run out?": `credits_get`.
-- "What spent my credits?", "Why did spend jump?", "I'm worried about credits": `credits_get` with balance and spend together, for the period the admin means (the last 30 days by default).
+- "What spent my credits?", "Why did spend jump?", "I'm worried about credits": `credits_get` with balance and spend together, for the period the user means (the last 30 days by default).
 - "Show me the charges" or grants: `credits_get` with activity.
 
 ## Shape
@@ -24,4 +24,4 @@ SDRCloud credits pay for the agents' work. When they run out, campaigns stop sen
 
 ## Starts and retries
 
-- Starting a campaign (`campaign_start`) and retrying a lead whose video failed (`lead_retry`) spend credits once the admin approves them on the approval page. The prepared action's answer gives the price: say it before the link. The approval page shows the balance beside it and refuses approval if the balance does not cover it; `credits_get` gives the balance if the person asks.
+- Starting a campaign (`campaign_start`) and retrying a lead whose video failed (`lead_retry`) spend credits once they are approved on the approval page. The prepared action's answer gives the price: say it before the link. The approval page shows the balance beside it and refuses approval if the balance does not cover it; `credits_get` gives the balance if the person asks.

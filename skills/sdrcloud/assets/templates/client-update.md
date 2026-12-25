@@ -1,6 +1,6 @@
 # Weekly client update template
 
-Written to be forwarded to the admin's own client. Fill from `report_campaign_performance` and `report_conversions` for the same campaign and period. No console links, no SDRCloud system labels, no prospect-written text (meeting titles, reply quotes).
+Written to be forwarded to the user's own client. Fill from `report_campaign_performance` and `report_conversions` for the same campaign and period. No console links, no SDRCloud system labels, no prospect-written text (meeting titles, reply quotes).
 
 ```
 **{Campaign}: week of {dates}**

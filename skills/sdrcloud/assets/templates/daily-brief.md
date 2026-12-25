@@ -1,6 +1,6 @@
 # Daily brief template
 
-Fill from `account_overview` and `inbox_list` (replies queue); add `status_get` with no job named when the admin asks about failures. Drop any section with nothing in it.
+Fill from `account_overview` and `inbox_list` (replies queue); add `status_get` with no job named when the user asks about failures. Drop any section with nothing in it.
 
 ```
 **{N} things need you today.**   (or: **Nothing needs you today.** + one line on how things are going)

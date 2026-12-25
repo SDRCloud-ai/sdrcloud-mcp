@@ -1,6 +1,6 @@
 # Setting up and rehearsing a campaign with someone
 
-Work the way a good sales lead briefs a new hire: agree what the campaign is for, write the setup down section by section, let them correct it, then save it once. The campaign is saved as a draft, which emails no one. Launching it spends credits and starts emailing real prospects, so `campaign_start` only prepares it, and the admin approves it on the approval page.
+Work the way a good sales lead briefs a new hire: agree what the campaign is for, write the setup down section by section, let them correct it, then save it once. The campaign is saved as a draft, which emails no one. Launching it spends credits and starts emailing real prospects, so `campaign_start` only prepares it, and the user approves it on the approval page.
 
 ## The loop
 

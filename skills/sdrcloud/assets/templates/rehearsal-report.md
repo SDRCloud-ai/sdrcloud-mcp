@@ -1,6 +1,6 @@
 # Rehearsal report template
 
-Fill from one `sim_results` call for the run (and its next pages while it says there are more leads). Every figure comes from its tally, scenarios and timelines; the scenario names are the admin's own. If your client can draw a chart, draw the tally as one, and still give the numbers.
+Fill from one `sim_results` call for the run (and its next pages while it says there are more leads). Every figure comes from its tally, scenarios and timelines; the scenario names are the user's own. If your client can draw a chart, draw the tally as one, and still give the numbers.
 
 ```
 **{Takeaway in one sentence: how many of how many reached the goal, and the scenario that went worst.}**
